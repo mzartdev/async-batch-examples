@@ -1,0 +1,17 @@
+{
+  "name": "async-batch-examples",
+  "private": true,
+  "license": "MIT",
+  "author": "MZ Art-Dev Mateusz Zastawny",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "http-stop": "node http-stop.js",
+    "http-abort": "node http-abort.js"
+  },
+  "dependencies": {
+    "@mzartdev/async-batch": "0.1.0"
+  }
+}
