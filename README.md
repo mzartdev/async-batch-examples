@@ -45,6 +45,9 @@ The [test server](./item-server.js) listens only on `127.0.0.1` and shuts down
 when the script finishes.
 No API credentials or external services are needed to run the demo.
 
+GitHub Actions runs both examples on Node.js 22 for pull requests and pushes
+to `main`.
+
 ## License
 
 [MIT](./LICENSE)
