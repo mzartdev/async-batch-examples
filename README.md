@@ -37,10 +37,13 @@ const report = await batch.result;
 ## Aborting an HTTP batch
 
 [`http-abort.js`](./http-abort.js) uses the same server and concurrency limit,
-but calls `batch.abort()` while the first four requests are in flight. The
-worker passes the batch's signal to `fetch`, so the four active requests reject
-on the client with `AbortError`; the other 16 never start. This does not undo
-work the server may already have done.
+but calls `batch.stop({ mode: BatchStopMode.Abort })` while the first four
+requests are in flight. The worker passes the batch's signal to `fetch`, so the
+four active requests reject on the client with `AbortError`; the other 16 never
+start. This does not undo work the server may already have done.
+
+`batch.abort()` is equivalent; use `batch.abort(reason)` to pass a custom
+cancellation reason.
 
 The [test server](./item-server.js) listens only on `127.0.0.1` and shuts down
 when the script finishes.

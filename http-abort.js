@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { AsyncBatch, BatchOutcomeStatus } from '@mzartdev/async-batch';
+import { AsyncBatch, BatchOutcomeStatus, BatchStopMode } from '@mzartdev/async-batch';
 import { fetchItem } from './fetch-item.js';
 import { startItemServer } from './item-server.js';
 
@@ -19,15 +19,15 @@ try {
   await server.waitForFirstWave();
 
   // The server holds its responses, so all four fetches are still in flight.
-  batch.abort();
-  console.log(`At abort():     ${server.requestsReceived} requests in flight`);
+  batch.stop({ mode: BatchStopMode.Abort });
+  console.log(`At stop (abort mode):    ${server.requestsReceived} requests in flight`);
 
   const report = await batch.result;
   verifyReport(report);
 
   const aborted = report.filter(({ status }) => status === BatchOutcomeStatus.Rejected).length;
   const notStarted = report.filter(({ status }) => status === BatchOutcomeStatus.NotStarted).length;
-  console.log(`After abort():  ${aborted} aborted, ${notStarted} never started`);
+  console.log(`After stop (abort mode): ${aborted} aborted, ${notStarted} never started`);
 } finally {
   await server.close();
 }

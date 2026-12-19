@@ -13,6 +13,6 @@
     "worker-stop": "node worker-stop.js"
   },
   "dependencies": {
-    "@mzartdev/async-batch": "0.2.0"
+    "@mzartdev/async-batch": "0.3.0"
   }
 }
