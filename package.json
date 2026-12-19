@@ -9,9 +9,10 @@
   },
   "scripts": {
     "http-stop": "node http-stop.js",
-    "http-abort": "node http-abort.js"
+    "http-abort": "node http-abort.js",
+    "worker-stop": "node worker-stop.js"
   },
   "dependencies": {
-    "@mzartdev/async-batch": "0.1.0"
+    "@mzartdev/async-batch": "0.3.0"
   }
 }

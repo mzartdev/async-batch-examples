@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   examples:
-    name: Verify HTTP examples
+    name: Verify examples
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -24,3 +24,4 @@ jobs:
       - run: npm ci
       - run: npm run http-stop --silent
       - run: npm run http-abort --silent
+      - run: npm run worker-stop --silent
