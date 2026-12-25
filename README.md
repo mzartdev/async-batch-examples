@@ -1,5 +1,7 @@
 # async-batch examples
 
+Runnable examples for [async-batch](https://github.com/mzartdev/async-batch).
+
 Run on Node.js 22 or later:
 
 ```sh
